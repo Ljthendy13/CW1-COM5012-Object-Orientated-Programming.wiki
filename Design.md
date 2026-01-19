@@ -1,7 +1,6 @@
 # Requirements Capture
 ## Functional Requirements
 ### Members
-* Store Login Information
 * View Personal Borrowing Information
 * Search For Books By Title
 * Search For Books By Author
@@ -22,6 +21,7 @@
 * Set Rules
 * Edit Rules
 ### System
+* Store Login Information
 * Store Availability Of Books
 * Store Number Of Books Borrowed By Individual User
 * Display Availability Of Books
