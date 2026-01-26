@@ -5,9 +5,9 @@
 * View Personal Borrowing Information
 * Search For Books By Title
 * Search For Books By Author
-* Borrow Books (Up to 5 Per User)
+* Request To Borrow Books (Up to 5 Per User)
 * Return Books
-* Reserve Books That Are Currently Unavailable
+* Request To Reserve Books That Are Currently Unavailable
 ### Librarians
 * Manage Records Of Books
 * Add Books
@@ -16,13 +16,16 @@
 * Receive Borrowing Requests
 * Receive Reservation Requests
 * Generate Reports Of Stored Non-Private Data
+* Print Reports
 ### Administrators
 * Manage Accounts Of Members
 * Manage Accounts Of Librarians
 * Set Rules
 * Edit Rules
+* Remove Rules
 ### System
 * Store Login Information
+* Hide Private Data
 * Store Availability Of Books
 * Store Number Of Books Borrowed By Individual User
 * Display Availability Of Books
