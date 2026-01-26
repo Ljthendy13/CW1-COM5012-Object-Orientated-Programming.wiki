@@ -27,12 +27,9 @@
 * Store Login Information
 * Hide Private Data
 * Store Availability Of Books
-* Store Number Of Books Borrowed By Individual User
-* Display Availability Of Books
 * Send Alerts To Users For Book Return Due Dates
 * Send Alerts To Users For Overdue Books
 * Send Alerts To Users When Reserved Books Become Available
-* Unavailable Books Shouldn't Be Able To Be Borrowed
 ## Non-Functional Requirements
 * All Stored Information Will Be Stored Securely
 * Some Information (Such As Passwords) Is Available Only To System, Whereas Other Information (Such As User Action And Request History) Should Be Available to Some Users With Specific Levels Of Clearance
