@@ -42,4 +42,4 @@
 * System Should Always Follow All Rules Defined For It
 
 # Class Diagram
-![temp start of class diagram](https://github.com/Ljthendy13/CW1-COM5012-Object-Orientated-Programming/blob/main/temp.png)
+![temp start of class diagram](https://github.com/Ljthendy13/CW1-COM5012-Object-Orientated-Programming/blob/main/FirstClassDiagram.png)
