@@ -26,7 +26,6 @@
 ### System
 * Store Login Information
 * Hide Private Data
-* Store Availability Of Books
 * Send Alerts To Users For Book Return Due Dates
 * Send Alerts To Users For Overdue Books
 * Send Alerts To Users When Reserved Books Become Available
