@@ -1,7 +1,10 @@
 # Requirements Capture
 ## Functional Requirements
-### Members
+### All Users
 * Log In To Personal Account
+* Change Their Password
+* View All Books
+### Members
 * View Personal Borrowing Information
 * Search For Books By Title
 * Search For Books By Author
