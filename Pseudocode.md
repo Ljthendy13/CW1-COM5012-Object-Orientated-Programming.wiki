@@ -125,10 +125,42 @@ public:
     void SendOverdueAlert();
     void SendReserveAlert();
 };
+````
 
-int main()
+## User Function Descriptions
+
+````
+string GetUsername()
 {
-    cout << "hello";
+    return username;
+}
 
-    return 0;
+void SetPassword(string passIn)
+{
+    password = passIn;
+}
+
+string GetPassword()
+{
+    return password;
+}
+
+int GetID()
+{
+    return ID;
+}
+
+void Login()
+{
+    "Please enter username."
+    cin >> usernameInput
+
+    if usernameInput == GetUsername()
+        "Please enter password."
+        cin >> passwordInput
+        if passwordInput == GetPassword()
+    else
+        "No User with that Username."
+
+(Not perfect or really proper, will need remaking)
 }
