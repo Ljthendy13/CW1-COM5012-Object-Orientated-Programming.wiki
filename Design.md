@@ -28,7 +28,6 @@
 * Remove Rules
 ### System
 * Store Login Information
-* Hide Private Data
 * Send Alerts To Users For Book Return Due Dates
 * Send Alerts To Users For Overdue Books
 * Send Alerts To Users When Reserved Books Become Available
