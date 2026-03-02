@@ -146,23 +146,57 @@ FUNCTION GetID()
 ## System Function Descriptions
 
 ````
-FUNCTION Login()
-    declare temporary variables INT usernameinput, INT passwordinput, USER* thisuserpointer and BOOL complete
+FUNCTION Register()
+    declare temporary variables STRING usernameInput, STRING passwordInput, INT id
     take username input
-    
-    FOR each user in list of users
-        IF GetUsername == usernameinput
-            assign current user to thisuserpointer
 
-    IF thisuserpointer is still empty
+    DO
+        FOR each user in listOfUsers
+            IF GetUsername() == usernameInput
+                output a user with this name already exists
+                set usernameInput to empty
+    WHILE usernameInput is empty
+
+    take passwordInput
+
+    assign id a random number between 0 and 9999
+
+    output usernameInput and passwordInput
+    declare temporary CHAR confirmation
+
+    WHILE confirmation != Y or y or N or n
+        output confirmation question
+        take confirmation input
+
+    if confirmation == N or n
+        output registration cancelled
+        RETURN
+
+    output confirmation of creation and id
+
+    declare temporary USER* userPointer
+    add userPointer to end of listOfUsers
+
+FUNCTION Login()
+    declare temporary variables STRING usernameInput, STRING passwordInput, USER* thisUserPointer and BOOL complete
+    take usernameInput
+    
+    FOR each user in listOfUsers
+        IF GetUsername() == usernameInput
+            assign current user to thisUserPointer
+
+    IF thisUserPointer is still empty
         output account not found
         RETURN
 
     WHILE complete == FALSE
-        take passwordinput
-        IF thisuserpointer getpassword == passwordinput
+        take passwordInput
+        IF thisUserPointer GetPassword() == passwordInput
             set complete to TRUE
         ELSE
             output incorrect password
 
     output login completed
+
+FUNCTION GetListOfBooks()
+    RETURN listOfBooks
