@@ -158,7 +158,7 @@ FUNCTION Register()
     take username input
 
     DO
-        FOR each user in listOfUsers
+        FOR each USER* in listOfUsers
             IF GetUsername() == usernameInput
                 output a user with this name already exists
                 set usernameInput to empty
@@ -190,7 +190,7 @@ FUNCTION Login()
     declare temporary variables STRING usernameInput, STRING passwordInput, USER* thisUserPointer, BOOL complete and INT passwordAttempts
     take usernameInput
     
-    FOR each user in listOfUsers
+    FOR each USER* in listOfUsers
         IF GetUsername() == usernameInput
             assign current user to thisUserPointer
 
@@ -215,6 +215,13 @@ FUNCTION Login()
 
 FUNCTION SendDueAlert()
     IF currentUser.numberOfBorrowedBooks != 0
+        FOR each BOOK* in currentUser.borrowedBooks
+            output title and dueDate
+        
+        declare temporary CHAR confirmation
+        output confirmation request
+        take confirmation
+    RETURN
 
 FUNCTION SendOverdueAlert()
 
