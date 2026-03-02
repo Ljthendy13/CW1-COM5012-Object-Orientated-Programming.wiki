@@ -141,7 +141,11 @@ FUNCTION GetPassword()
 
 FUNCTION GetID()
     RETURN ID;
+````
 
+## System Function Descriptions
+
+````
 FUNCTION Login()
     declare temporary variables INT usernameinput, INT passwordinput, USER* thisuserpointer and BOOL complete
     take username input
