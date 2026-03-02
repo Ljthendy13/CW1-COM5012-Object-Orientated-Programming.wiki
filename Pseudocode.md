@@ -152,15 +152,23 @@ int GetID()
 
 void Login()
 {
-    "Please enter username."
-    cin >> usernameInput
+    initialise variables for username input, password input, a temporary user pointer and completion checker
+    take username input
+    
+    for each user in list of users
+        if getusername == username input
+            assign current user to temp user pointer
 
-    if usernameInput == GetUsername()
-        "Please enter password."
-        cin >> passwordInput
-        if passwordInput == GetPassword()
-    else
-        "No User with that Username."
+    if temp user pointer is still empty
+        output account not found
+        return
 
-(Not perfect or really proper, will need remaking)
+    while completion checker is false
+        take password input
+        if temp user pointer getpassword == password input
+            set completion checker to true
+        else
+            output incorrect password
+
+    output login completed
 }
