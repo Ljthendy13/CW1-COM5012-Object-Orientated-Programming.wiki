@@ -224,11 +224,31 @@ FUNCTION SendDueAlert()
     RETURN
 
 FUNCTION SendOverdueAlert()
+    IF currentUser.numberOfBorrowedBooks != 0
+        FOR each BOOK* in currentUser.borrowedBooks
+            IF dueDate < currentDate
+                output title and return demand
+        
+        declare temporary CHAR confirmation
+        output confirmation request
+        take confirmation
+    RETURN
 
 FUNCTION SendReserveAlert()
+    FOR each REQUEST* in listOfRequests
+        IF GetRequestee() = currentUser.GetUsername()
+            output title and new due date
+
+    RETURN
 
 FUNCTION GetListOfUsers()
    RETURN listOfUsers
 
 FUNCTION GetListOfBooks()
+    RETURN listOfBooks
+
+FUNCTION GetListOfRequests()
+    RETURN listOfBooks
+
+FUNCTION GetListOfRules()
     RETURN listOfBooks
