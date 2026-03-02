@@ -133,20 +133,14 @@ public:
 FUNCTION GetUsername()
     RETURN username;
 
-void SetPassword(string passIn)
-{
+FUNCTION SetPassword(string passIn)
     password = passIn;
-}
 
-string GetPassword()
-{
-    return password;
-}
+FUNCTION GetPassword()
+    RETURN password;
 
-int GetID()
-{
-    return ID;
-}
+FUNCTION GetID()
+    RETURN ID;
 
 FUNCTION Login()
     initialise variables INT usernameinput, INT passwordinput, USER* tempuserpointer and BOOL complete
