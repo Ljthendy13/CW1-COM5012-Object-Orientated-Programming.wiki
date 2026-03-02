@@ -183,6 +183,8 @@ FUNCTION Register()
 
     declare temporary USER* userPointer
     add userPointer to end of listOfUsers
+    set currentUser to userPointer
+    delete userPointer data
 
 FUNCTION Login()
     declare temporary variables STRING usernameInput, STRING passwordInput, USER* thisUserPointer, BOOL complete and INT passwordAttempts
@@ -196,7 +198,7 @@ FUNCTION Login()
         output account not found
         RETURN
 
-    WHILE complete == FALSE AND passwordAttempts LESS THAN 3
+    WHILE complete == FALSE AND passwordAttempts < 3
         take passwordInput
         IF thisUserPointer GetPassword() == passwordInput
             set complete to TRUE
@@ -208,6 +210,15 @@ FUNCTION Login()
             RETURN
 
     output login completed
+    set currentUser to thisUserPointer
+    delete thisUserPointer data
+
+FUNCTION SendDueAlert()
+    IF currentUser.numberOfBorrowedBooks != 0
+
+FUNCTION SendOverdueAlert()
+
+FUNCTION SendReserveAlert()
 
 FUNCTION GetListOfUsers()
    RETURN listOfUsers
