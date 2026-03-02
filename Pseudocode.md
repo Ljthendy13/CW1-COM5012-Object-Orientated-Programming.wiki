@@ -148,25 +148,23 @@ int GetID()
     return ID;
 }
 
-void Login()
-{
-    initialise variables for username input, password input, a temporary user pointer and completion checker
+FUNCTION Login()
+    initialise variables INT usernameinput, INT passwordinput, USER* tempuserpointer and BOOL complete
     take username input
     
-    for each user in list of users
-        if getusername == username input
-            assign current user to temp user pointer
+    FOR each user in list of users
+        IF GetUsername == usernameinput
+            assign current user to tempuserpointer
 
-    if temp user pointer is still empty
+    IF tempuserpointer is still empty
         output account not found
-        return
+        RETURN
 
-    while completion checker is false
+    WHILE complete == FALSE
         take password input
-        if temp user pointer getpassword == password input
-            set completion checker to true
-        else
+        IF temp user pointer getpassword == passwordinput
+            set complete to TRUE
+        ELSE
             output incorrect password
 
     output login completed
-}
