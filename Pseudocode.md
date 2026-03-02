@@ -146,6 +146,13 @@ FUNCTION GetID()
 ## System Function Descriptions
 
 ````
+FUNCTION Initialise()
+    declare preset user pointers of types MEMBER*, LIBRARIAN* and ADMINISTRATOR*, with preset usernames and passwords
+    push preset users into listOfUsers
+
+    declare preset book pointers of types BOOK* with preset authors and titles
+    push preset books into listOfBooks
+
 FUNCTION Register()
     declare temporary variables STRING usernameInput, STRING passwordInput, INT id
     take username input
@@ -197,6 +204,9 @@ FUNCTION Login()
             output incorrect password
 
     output login completed
+
+FUNCTION GetListOfUsers()
+   RETURN listOfUsers
 
 FUNCTION GetListOfBooks()
     RETURN listOfBooks
