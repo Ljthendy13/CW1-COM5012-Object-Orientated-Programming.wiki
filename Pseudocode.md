@@ -143,20 +143,20 @@ FUNCTION GetID()
     RETURN ID;
 
 FUNCTION Login()
-    initialise variables INT usernameinput, INT passwordinput, USER* tempuserpointer and BOOL complete
+    declare temporary variables INT usernameinput, INT passwordinput, USER* thisuserpointer and BOOL complete
     take username input
     
     FOR each user in list of users
         IF GetUsername == usernameinput
-            assign current user to tempuserpointer
+            assign current user to thisuserpointer
 
-    IF tempuserpointer is still empty
+    IF thisuserpointer is still empty
         output account not found
         RETURN
 
     WHILE complete == FALSE
-        take password input
-        IF temp user pointer getpassword == passwordinput
+        take passwordinput
+        IF thisuserpointer getpassword == passwordinput
             set complete to TRUE
         ELSE
             output incorrect password
