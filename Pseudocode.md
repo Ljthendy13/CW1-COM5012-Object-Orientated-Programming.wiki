@@ -185,7 +185,7 @@ FUNCTION Register()
     add userPointer to end of listOfUsers
 
 FUNCTION Login()
-    declare temporary variables STRING usernameInput, STRING passwordInput, USER* thisUserPointer and BOOL complete
+    declare temporary variables STRING usernameInput, STRING passwordInput, USER* thisUserPointer, BOOL complete and INT passwordAttempts
     take usernameInput
     
     FOR each user in listOfUsers
@@ -196,12 +196,16 @@ FUNCTION Login()
         output account not found
         RETURN
 
-    WHILE complete == FALSE
+    WHILE complete == FALSE AND passwordAttempts LESS THAN 3
         take passwordInput
         IF thisUserPointer GetPassword() == passwordInput
             set complete to TRUE
         ELSE
             output incorrect password
+
+        IF passwordAttempts == 3
+            output too many attempts
+            RETURN
 
     output login completed
 
