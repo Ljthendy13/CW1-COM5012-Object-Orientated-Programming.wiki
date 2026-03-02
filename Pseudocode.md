@@ -130,10 +130,8 @@ public:
 ## User Function Descriptions
 
 ````
-string GetUsername()
-{
-    return username;
-}
+FUNCTION GetUsername()
+    RETURN username;
 
 void SetPassword(string passIn)
 {
