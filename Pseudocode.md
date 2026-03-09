@@ -3,19 +3,27 @@
 
 ````
 FUNCTION GetUsername()
-    RETURN username;
+    RETURN username
 END FUNCTION
 
 FUNCTION SetPassword(string passIn)
-    password = passIn;
+    password = passIn
 END FUNCTION
 
 FUNCTION GetPassword()
-    RETURN password;
+    RETURN password
 END FUNCTION
 
 FUNCTION GetID()
-    RETURN ID;
+    RETURN ID
+END FUNCTION
+
+FUNCTION GetTypeOfUser()
+    RETURN typeOfUser
+END FUNCTION
+
+FUNCTION ChangePassword()
+    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER 
 END FUNCTION
 ````
 
