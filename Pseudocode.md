@@ -31,11 +31,9 @@ END FUNCTION
 
 ````
 FUNCTION Initialise()
-    declare preset user pointers of types MEMBER*, LIBRARIAN* and ADMINISTRATOR*, with preset usernames and passwords
-    push preset users into listOfUsers
+    push preset user pointers of types MEMBER*, LIBRARIAN* and ADMINISTRATOR*, with preset usernames and passwords into listOfUsers
 
-    declare preset book pointers of types BOOK* with preset authors and titles
-    push preset books into listOfBooks
+    push preset book pointers of types BOOK* with preset authors and titles into listOfBooks
 END FUNCTION
 
 FUNCTION Register()
@@ -73,16 +71,16 @@ FUNCTION Register()
     declare temporary USER* userPointer
     add userPointer to end of listOfUsers
     set currentUser to userPointer
-    delete userPointer data
+    delete userPointer and assign nullptr
 END FUNCTION
 
 FUNCTION Login()
-    declare temporary variables STRING usernameInput, STRING passwordInput, USER* thisUserPointer, BOOL complete and INT passwordAttempts
+    declare temporary variables STRING usernameInput, STRING passwordInput, BOOL complete and INT passwordAttempts
     take usernameInput
     
     FOR each USER* in listOfUsers
         IF GetUsername() == usernameInput
-            assign current user to thisUserPointer
+            assign to currentUser
         END IF
     END FOR
 
@@ -93,7 +91,7 @@ FUNCTION Login()
 
     WHILE complete == FALSE AND passwordAttempts < 3
         take passwordInput
-        IF thisUserPointer GetPassword() == passwordInput
+        IF currentUser GetPassword() == passwordInput
             set complete to TRUE
         ELSE
             output incorrect password
@@ -101,13 +99,12 @@ FUNCTION Login()
 
         IF passwordAttempts == 3
             output too many attempts
+            delete currentUser and assign nullptr
             RETURN
         END IF
     END WHILE
 
     output login completed
-    set currentUser to thisUserPointer
-    delete thisUserPointer data
 END FUNCTION
 
 FUNCTION SendDueAlert()
