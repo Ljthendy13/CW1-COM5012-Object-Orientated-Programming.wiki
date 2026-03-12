@@ -23,7 +23,29 @@ FUNCTION GetTypeOfUser()
 END FUNCTION
 
 FUNCTION ChangePassword()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER 
+    declare temporary variables STRING newPass, STRING oldPass
+    
+    take oldPass input
+    IF oldPass != currentUser.GetPassword()
+        output incorrect password
+        RETURN
+    END IF
+
+    take newPass input
+
+    declare temporary CHAR confirmation
+
+    WHILE confirmation != Y or y or N or n
+        output confirmation question
+        take confirmation input
+    END WHILE
+
+    IF confirmation == N or n
+        output password change cancelled
+        RETURN
+    END IF
+
+    currentUser.SetPassword(newPass)
 END FUNCTION
 ````
 
