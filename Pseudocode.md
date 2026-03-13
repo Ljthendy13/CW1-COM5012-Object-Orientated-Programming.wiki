@@ -205,7 +205,7 @@ END FUNCTION
 
 FUNCTION ViewBorrowedBooks()
     FOR each BOOK* in borrowedBooks
-        output title, author and due date
+        output title, author and due date, along with a number assigned to that book
     END FOR
 END FUNCTION
 
@@ -214,7 +214,7 @@ FUNCTION SearchForBookTitle()
 
     FOR each BOOK* in listOfBooks
         IF GetTitle() == titleInput
-            output this book's title, author and availability, if unavailable also output due date
+            output this book's title, author and availability, if unavailable also output due date. Also with a number assigned to that book
             RETURN
         END IF
     END FOR
@@ -227,7 +227,7 @@ FUNCTION SearchForBookAuthor()
 
     FOR each BOOK* in listOfBooks
         IF GetAuthor() == authorInput
-            output this book's title, author and availability, if unavailable also output due date
+            output this book's title, author and availability, if unavailable also output due date. Also with a number assigned to that book
             IF foundAny == FALSE
                 foundAny = TRUE
             END IF
@@ -240,15 +240,44 @@ FUNCTION SearchForBookAuthor()
 END FUNCTION
 
 FUNCTION ReturnBook()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary selection INT choice
+    ViewBorrowedBooks()
+    output ask for selection
+
+    for BOOK* corresponding to selection, SetAvailability(TRUE)
 END FUNCTION
 
-FUNCTION RequestBorrowBook()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+FUNCTION BorrowBook()
+    declare temporary selection INT choice
+    output ask for search by title or author
+
+    IF choice == 1
+        SearchForBookTitle()
+    ELSE IF
+        SearchForBookAuthor()
+    ELSE
+        output invalid input
+    END IF
+
+    output ask for which book confirmation
+    BOOK* SetAvailability(FALSE)
+    BOOK* SetDueDate(ruleBorrowLength)
 END FUNCTION
 
 FUNCTION RequestReserveBook()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary selection INT choice
+    output ask for search by title or author
+
+    IF choice == 1
+        SearchForBookTitle()
+    ELSE IF
+        SearchForBookAuthor()
+    ELSE
+        output invalid input
+    END IF
+
+    output ask for which book confirmation
+    push new request onto mainSystem listOfRequests with parameters of type reserve, currentUser.GetUsername() and this BOOK* title 
 END FUNCTION
 ````
 
