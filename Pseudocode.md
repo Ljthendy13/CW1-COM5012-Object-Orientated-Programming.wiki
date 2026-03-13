@@ -203,23 +203,47 @@ FUNCTION GetBorrowedBooks()
     RETURN borrowedBooks
 END FUNCTION
 
-FUNCTION RequestBorrowBook()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
-END FUNCTION
-
 FUNCTION ViewBorrowedBooks()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    FOR each BOOK* in borrowedBooks
+        output title, author and due date
+    END FOR
 END FUNCTION
 
 FUNCTION SearchForBookTitle()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary STRING titleInput
+
+    FOR each BOOK* in listOfBooks
+        IF GetTitle() == titleInput
+            output this book's title, author and availability, if unavailable also output due date
+            RETURN
+        END IF
+    END FOR
+
+    output could not find book with that title
 END FUNCTION
 
 FUNCTION SearchForBookAuthor()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary STRING authorInput and BOOL foundAny
+
+    FOR each BOOK* in listOfBooks
+        IF GetAuthor() == authorInput
+            output this book's title, author and availability, if unavailable also output due date
+            IF foundAny == FALSE
+                foundAny = TRUE
+            END IF
+        END IF
+    END FOR
+
+    IF foundAny == FALSE
+        output could not find books by that author
+    END IF
 END FUNCTION
 
 FUNCTION ReturnBook()
+    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+END FUNCTION
+
+FUNCTION RequestBorrowBook()
     PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
 END FUNCTION
 
