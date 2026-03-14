@@ -163,7 +163,9 @@ END FUNCTION
 FUNCTION SendReserveAlert()
     FOR each REQUEST* in listOfRequests
         IF GetRequestee() = currentUser.GetUsername()
-            output title and new due date
+            IF GetHandled() = TRUE
+                output title and new due date
+            END IF
         END IF
     END FOR
     RETURN
@@ -316,23 +318,85 @@ FUNCTION AddBook()
 END FUNCTION
 
 FUNCTION RemoveBook()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary selection INT choice
+    output ask for search by title or author
+
+    IF choice == 1
+        SearchForBookTitle()
+    ELSE IF
+        SearchForBookAuthor()
+    ELSE
+        output invalid input
+    END IF
+
+    output ask for which book confirmation
+    FOR each BOOK* in listOfBooks
+        IF (current loop BOOK*)GetTitle() = (selected BOOK*)GetTitle() 
+            listOfBooks.erase(current loop BOOK*)
+        END IF
+    END FOR
 END FUNCTION
 
 FUNCTION UpdateBook()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary selection INT choice
+    output ask for search by title or author
+
+    IF choice == 1
+        SearchForBookTitle()
+    ELSE IF
+        SearchForBookAuthor()
+    ELSE
+        output invalid input
+    END IF
+
+    output ask for which book confirmation
+
+    declare temporary variables STRING titleInput, STRING authorInput
+
+    output ask for changing title or author
+    output asking for what choice should change to (and put into titleInput or authorInput)
+
+    IF changing title
+        FOR each BOOK* in listOfBooks
+            IF (current loop BOOK*)GetTitle() = (selected BOOK*)GetTitle() 
+                current loop BOOK*.SetTitle(titleInput)
+            END IF
+        END FOR
+    ELSE IF changing author
+        FOR each BOOK* in listOfBooks
+            IF (current loop BOOK*)GetTitle() = (selected BOOK*)GetTitle() 
+                current loop BOOK*.SetAuthor(authorInput)
+            END IF
+        END FOR
+    END IF
 END FUNCTION
 
 FUNCTION GenerateDataReport()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    FOR each BOOK* in mainSystem.listOfBooks
+        IF dueDate < currentDate
+            push book onto dataReport
+        END IF
+    END FOR
 END FUNCTION
 
 FUNCTION PrintDataReport()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    FOR each BOOK* in dataReport
+        output title, author and overdue
+    END FOR
+END FUNCTION
+
+FUNCTION ViewRequests()
+    FOR each REQUEST* in mainSystem.listOfRequests
+        output type, requestee and relatedBook
+    END FOR
 END FUNCTION
 
 FUNCTION HandleRequest()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary selection INT choice
+    ViewRequests()
+    output request selection question
+
+    selected REQUEST*.SetHandled(TRUE)
 END FUNCTION
 ````
 
@@ -340,23 +404,173 @@ END FUNCTION
 
 ````
 FUNCTION SetRule()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary STRING newDescription
+    output ask for descriptiong
+
+    declare temporary CHAR confirmation 
+
+    WHILE confirmation != Y or y or N or n
+        output confirmation question
+        take confirmation input
+    END WHILE
+
+    IF confirmation == N or n
+        output creation cancelled
+        RETURN
+    END IF
+
+    push new rule onto mainSystem listOfRules with newDescription as SetDescription()
 END FUNCTION
 
 FUNCTION EditRule()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    FOR each RULE* in mainSystem.listOfRules
+        output description
+    END FOR
+
+    declare temporary selection INT choice
+    output rule selection question
+
+    declare temporary variable STRING descriptionInput
+    output asking for what description should change to (and put into descriptionInput)
+
+    FOR each RULE* in listOfRules
+        IF (current loop RULE*)GetDescription() = (selected RULE*)GetDescription() 
+            IF (current loop RULE*.GetAssociatedValue() != NULL)
+                declare temporary variable INT valueInput
+                output ask for value change (and put into valueInput)
+                RULE*.SetAssociatedValue(valueInput)
+            END IF
+        END IF
+    END FOR
+
+    selected RULE*.SetDescription(descriptionInput)
 END FUNCTION
 
 FUNCTION RemoveRule()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    FOR each RULE* in mainSystem.listOfRules
+        output description
+    END FOR
+
+    declare temporary selection INT choice
+    output rule selection question
+
+    declare temporary CHAR confirmation 
+
+    WHILE confirmation != Y or y or N or n
+        output confirmation question
+        take confirmation input
+    END WHILE
+
+    IF confirmation == N or n
+        output creation cancelled
+        RETURN
+    END IF
+
+    FOR each RULE* in listOfRules
+        IF (current loop RULE*)GetDescription() = (selected RULE*)GetDescription() 
+            listOfRules.erase(current loop RULE*)
+        END IF
+    END FOR
 END FUNCTION
 
 FUNCTION ManageMemberData()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary selection INT choice
+    output ask if want to view members or remove members
+
+    FOR each USER* in listOfUsers
+        IF GetTypeOfUser() == 0
+            output username and ID
+        END IF
+    END FOR
+
+    IF choice == 1
+        output ask for member to remove
+
+        declare temporary CHAR confirmation 
+
+        WHILE confirmation != Y or y or N or n
+            output confirmation question
+            take confirmation input
+        END WHILE
+
+        IF confirmation == N or n
+            output deletion cancelled
+            RETURN
+        END IF
+
+        FOR each USER* in listOfUsers
+            IF (current loop USER*)GetUsername() = (selected User*)GetUsername() 
+                listOfUsers.erase(current loop USER*)
+            END IF
+        END FOR
+    END IF    
 END FUNCTION
 
 FUNCTION ManageLibrarianData()
-    PLACEHOLDER PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER  PLACEHOLDER
+    declare temporary selection INT choice
+    output ask if want to view librarians, add librarians or remove librarians
+    FOR each USER* in listOfUsers
+        IF GetTypeOfUser() == 1
+            output username and ID
+        END IF
+    END FOR
+
+    IF choice == 1
+        declare temporary variables STRING usernameInput, STRING passwordInput, INT id
+        take username input
+
+        DO
+            FOR each USER* in listOfUsers
+                IF GetUsername() == usernameInput
+                    output a user with this name already exists
+                    set usernameInput to empty
+                END IF
+            END FOR
+        WHILE usernameInput is empty
+
+        take passwordInput
+
+        assign id a random number between 0 and 9999
+
+        output usernameInput and passwordInput
+        declare temporary CHAR confirmation
+
+        WHILE confirmation != Y or y or N or n
+            output confirmation question
+            take confirmation input
+        END WHILE
+
+        IF confirmation == N or n
+            output registration cancelled
+            RETURN
+        END IF
+
+        output confirmation of creation and id
+
+        add new user to listOfUsers
+    END IF
+
+    IF choice == 2
+        output ask for member to remove
+
+        declare temporary CHAR confirmation 
+
+        WHILE confirmation != Y or y or N or n
+            output confirmation question
+            take confirmation input
+        END WHILE
+
+        IF confirmation == N or n
+            output deletion cancelled
+            RETURN
+        END IF
+
+        FOR each USER* in listOfUsers
+            IF (current loop USER*)GetUsername() = (selected User*)GetUsername() 
+                listOfUsers.erase(current loop USER*)
+            END IF
+        END FOR
+    END IF    
 END FUNCTION
 ````
 
@@ -367,8 +581,16 @@ FUNCTION GetTitle()
     RETURN title
 END FUNCTION
 
+FUNCTION SetTitle(string titleInp)
+    title = titleInp
+END FUNCTION
+
 FUNCTION GetAuthor()
     RETURN author
+END FUNCTION
+
+FUNCTION SetAuthor(string authorInp)
+    author = authorInp
 END FUNCTION
 
 FUNCTION SetAvailability(bool availCheck)
@@ -420,4 +642,16 @@ END FUNCTION
 ````
 FUNCTION GetDescription()
     RETURN description
+END FUNCTION
+
+FUNCTION SetDescription(string descriptionInp)
+    description = descriptionInp
+END FUNCTION
+
+FUNCTION GetAssociatedValue()
+    RETURN associatedValue
+END FUNCTION
+
+FUNCTION SetAssociatedValue(int associatedInput)
+    associatedValue = associatedInput
 END FUNCTION
