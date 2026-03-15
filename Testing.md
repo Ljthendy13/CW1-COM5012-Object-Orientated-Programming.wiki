@@ -9,3 +9,4 @@
 | 7 | Send a Reservation Alert after login for all books that user has requested that have become available. | N/A | An alert is sent with the title and a new due date for the newly available requested book. | Alerts were sent for each requested book that was now available containing it's title and a fresh due date. | N/A | N/A |
 
 Write about failing to search for things with a space, and changing to getLine from cin
+Write about cin spilling over into next input and adding limits
