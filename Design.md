@@ -1,24 +1,23 @@
 # Requirements Capture
-## Functional Requirements
+## Functional Requirements (Identification)
 ### All Users
-* Log In To Personal Account
+* Log In To Existing Personal Account
 * Change Their Password
 * View All Books
 ### Members
+* Register A New Account
 * View Personal Borrowing Information
 * Search For Books By Title
 * Search For Books By Author
-* Request To Borrow Books (Up to 5 Per User)
+* Borrow Books (Up to 5 Per User Before Any Rule Alterations)
 * Return Books
 * Request To Reserve Books That Are Currently Unavailable
 ### Librarians
-* Manage Records Of Books
 * Add Books
 * Update Books
 * Remove Books
-* Receive Borrowing Requests
 * Receive Reservation Requests
-* Generate Reports Of Stored Non-Private Data
+* Generate Reports Of Overdue Books
 * Print Reports
 ### Administrators
 * Manage Accounts Of Members
@@ -37,6 +36,12 @@
 * Store Related Book
 ### Rules
 * Store Rule Description
+* Store Related Values
+## Functional Requirements (Descriptions)
+| Requirement | Description |
+| ------------- | ------------- |
+| Log In | All users of the system should be able to log into an account using a username and password. This account should be unique to this user and it's password kept private from all other users. |
+| Change Their Password | All users of the system should be able to update their account's password to a new value. |
 ## Non-Functional Requirements
 * All Stored Information Will Be Stored Securely
 * Some Information (Such As Passwords) Is Available Only To System, Whereas Other Information (Such As User Action And Request History) Should Be Available to Some Users With Specific Levels Of Clearance
