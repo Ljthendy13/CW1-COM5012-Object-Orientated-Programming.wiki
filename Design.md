@@ -1,42 +1,42 @@
 # Requirements Capture
 ## Functional Requirements (Identification)
 ### All Users
-* Log In To Existing Personal Account
-* Change Their Password
-* View All Books
+1 Log In To Existing Personal Account
+2 Change Their Password
+3 View All Books
 ### Members
-* Register A New Account
-* View Personal Borrowing Information
-* Search For Books By Title
-* Search For Books By Author
-* Borrow Books (Up to 5 Per User Before Any Rule Alterations)
-* Return Books
-* Request To Reserve Books That Are Currently Unavailable
+4 Register A New Account
+5 View Personal Borrowing Information
+6 Search For Books By Title
+7 Search For Books By Author
+8 Borrow Books (Up to 5 Per User Before Any Rule Alterations)
+9 Return Books
+10 Request To Reserve Books That Are Currently Unavailable
 ### Librarians
-* Add Books
-* Update Books
-* Remove Books
-* Receive Reservation Requests
-* Generate Reports Of Overdue Books
-* Print Reports
+11 Add Books
+12 Update Books
+13 Remove Books
+14 Receive Reservation Requests
+15 Generate Reports Of Overdue Books
+16 Print Reports
 ### Administrators
-* Manage Accounts Of Members
-* Manage Accounts Of Librarians
-* Set Rules
-* Edit Rules
-* Remove Rules
+17 Manage Accounts Of Members
+18 Manage Accounts Of Librarians
+19 Set Rules
+20 Edit Rules
+21 Remove Rules
 ### System
-* Store Login Information
-* Send Alerts To Users For Book Return Due Dates
-* Send Alerts To Users For Overdue Books
-* Send Alerts To Users When Reserved Books Become Available
+22 Store Login Information
+23 Send Alerts To Users For Book Return Due Dates
+24 Send Alerts To Users For Overdue Books
+25 Send Alerts To Users When Reserved Books Become Available
 ### Requests
-* Store Type Of Request
-* Store User Making Request
-* Store Related Book
+26 Store Type Of Request
+27 Store User Making Request
+28 Store Related Book
 ### Rules
-* Store Rule Description
-* Store Related Values
+29 Store Rule Description
+30 Store Related Values
 ## Functional Requirements (Descriptions)
 | Requirement | Description |
 | ------------- | ------------- |
