@@ -1,3 +1,13 @@
+# About Testing
+
+Testing was the final stage of my workflow, done in conjunction with the translation of my pseudocode into actual C++. I was thankful to encounter minimal errors throughout testing, and the few that I did identify did not take particularly long to alter and fix. I would like to attribute this to the time spend creating pseudocode and the system design during the design stage of the workflow.
+
+I decided to mainly test against the requirements I identified directly, so that each of the features I expected to have made were definitely functional, and ended up with a system that meets each of the requirements I outlined.
+
+The main issues I encountered were with inputs, whether it was strings not being able to have a space which was necessary for some searches, or some inputs carrying over to the next input and messing up the flow of the system. As far as I am aware, I was able to fix these with the help of the string and limit libraries.
+
+Testing additionally acted as a final check for any runaway requirements which had been missed or improperly identified. While I didn't encounter this issue, it still gave me the opportunity to ensure each requirement both made sense and was implemented sensibly.
+
 | Related Requirement | Test ID | Case | Input | Expected Output | Actual Output | Remedial Action | Fix Made |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | 4 | 1 | Create a new User with 'Register' function.  | Username: Name, Password: Pass | A new user is added to list of users, with the entered username and password. | New User is created and added to list of users appropriately. | N/A | N/A |
