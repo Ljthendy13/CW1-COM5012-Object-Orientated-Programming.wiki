@@ -1,1 +1,3 @@
+# Introduction
+
 Creating a Smart Library Management System (SLMS) using the Object Oriented Programming Paradigm, alongside documentation of the typical stages of a workflow in this GitHub wiki has provided me with ample opportunities to learn essential skills for the future of my course, especially becoming more confident in the navigation of every aspect of GitHub. Through this documentation I plan to demonstrate the steps taken by me over the course of this project to produce each stage of my workflow, explaining my process as I go. I will also outline the aspects of the project I found to be particularly challenging, and outline what I would do differently were I to attempt this assignment again from scratch.
