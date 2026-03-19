@@ -1,5 +1,14 @@
-# Pseudocode
-## User Function Descriptions
+# About Pseudocode
+
+Defining the system's Pseudocode was the step that finalised the version of the system used in the full development.
+
+Pseudocode has never been a part of the process I have engaged with particularly closely, so learning about the proper syntax and figuring out how everything would work before implementing it in code was a welcome fresh experience.
+
+Initially I created the declarations in pseudocode directly proportional to how I hade defined them in the class diagram, however as I proceeded to define the descriptions of the functions, I quickly realised that I had identified the wrong classes or attributes for some of the functions used, or would need additional getters or setters in some situations.
+
+By the end, multiple parts of the system had been completely overhauled into the final positions represented below and in the final class diagram on the previous page. I thankfully encountered minimal issues when transferring the below pseudocode into C++ code in Visual Studio, which meant that the structure I had defined was successful and deepened my appreciation for the design stage of development.
+
+# User Function Descriptions
 
 ````
 FUNCTION GetUsername()
@@ -49,7 +58,7 @@ FUNCTION ChangePassword()
 END FUNCTION
 ````
 
-## System Function Descriptions
+# System Function Descriptions
 
 ````
 FUNCTION Initialise()
@@ -194,7 +203,7 @@ FUNCTION ViewAllBooks()
 END FUNCTION
 ````
 
-## Member Function Descriptions
+# Member Function Descriptions
 
 ````
 FUNCTION GetNumberOfBorrowedBooks()
@@ -283,7 +292,7 @@ FUNCTION RequestReserveBook()
 END FUNCTION
 ````
 
-## Librarian Function Descriptions
+# Librarian Function Descriptions
 
 ````
 FUNCTION AddBook()
@@ -400,7 +409,7 @@ FUNCTION HandleRequest()
 END FUNCTION
 ````
 
-## Administrator Function Descriptions
+# Administrator Function Descriptions
 
 ````
 FUNCTION SetRule()
@@ -574,7 +583,7 @@ FUNCTION ManageLibrarianData()
 END FUNCTION
 ````
 
-## Book Function Descriptions
+# Book Function Descriptions
 
 ````
 FUNCTION GetTitle()
@@ -613,7 +622,7 @@ FUNCTION GetDueDate()
 END FUNCTION
 ````
 
-## Request Function Descriptions
+# Request Function Descriptions
 
 ````
 FUNCTION GetType()
@@ -637,7 +646,7 @@ FUNCTION GetHandled()
 END FUNCTION
 ````
 
-## Rule Function Descriptions
+# Rule Function Descriptions
 
 ````
 FUNCTION GetDescription()
