@@ -1,5 +1,6 @@
 - [[Home]]
 - [[Design]]
+- [[Class Diagrams]]
 - [[Pseudocode]]
 - [[Testing]]
 - [[Conclusion]]
