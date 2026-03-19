@@ -10,6 +10,8 @@ Inheritance was displayed in the relationship between the parent class 'User' an
 
 Finally, Polymorphism was shown in the destructor for the 'User' superclass, ensuring that when pointers of any user type were deleted, all information was removed.
 
+As I developed the class diagram further I was able to properly streamline the relationships into the system class as the primary operator of the entire project. Working this way left much more room for the other classes to work independently while always only being one degree of separation away from any other class.
+
 ### First Test Diagram Version
 
 ![Class Diagram Zero](https://github.com/Ljthendy13/CW1-COM5012-Object-Orientated-Programming/blob/main/ClassDiagramVersion0.png)
