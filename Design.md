@@ -99,6 +99,3 @@
 * Some Information (Such As Passwords) Is Available Only To System, Whereas Other Information (Such As User Action And Request History) Should Be Available to Some Users With Specific Levels Of Clearance
 * System Should Function Quickly
 * System Should Always Follow All Rules Defined For It
-
-# Class Diagram
-![Final Class Diagram](https://github.com/Ljthendy13/CW1-COM5012-Object-Orientated-Programming/blob/main/ClassDiagramVersionFinal.png)
