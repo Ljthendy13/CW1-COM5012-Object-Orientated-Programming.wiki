@@ -1,3 +1,19 @@
+# About Capturing Requirements
+
+Requirements Capture is the stage of development for this project I would do most differently given the opportunity to approach it again.
+
+Originally, I captured my requirements by approaching the case study and noting the literal actions required to complete each part of each bullet point for each user type. Then I added a few more common sense requirements and moved on to the next stage.
+
+While this produced a logical enough set of requirements to begin working on the next steps, and I could easily enough come back and alter them (as I did multiple times), I do think that with more appropriate forward planning I could have identified a better system from the beginning, which would have streamlined later stages of development much more neatly.
+
+The main regret is that I waited until the 7th week of the module to reach out to the university's library about our own system. I created a questionnaire which can be viewed [here](https://docs.google.com/forms/d/e/1FAIpQLSeKJ678Xn9iXPAzIIdUriJCrDmKiyghFwgLDkGA6r4gx7SnEw/viewform?usp=sharing&ouid=111534629523030769271) of various questions which the Systems Librarian Natasha Minto was kind enough to answer for me.
+
+While I was able to use these responses to streamline some of my requirements and identify gaps in my system's design, I believe that if I had reached out closer to the beginning of the project I could have made much better use of the advice I received.
+
+Still, the advice firmly identified the most important aspects of a library system from a professional's point of view, allowing me to refine my non-functional requirements especially to fit more of a realistic interpretation of such a system.
+
+![Q&A1](https://github.com/Ljthendy13/CW1-COM5012-Object-Orientated-Programming/blob/main/Questionnaire%20Q&A%201.jpg)
+
 # Requirements Capture
 ## Functional Requirements (Identification)
 ### All Users
@@ -95,7 +111,9 @@
 | Send Alerts To Users For Overdue Books | Alerts should be sent to members on login reminding them of any overdue books, and that they are unable to borrow until overdue books are returned. |
 | Send Alerts To Users When Reserved Books Become Available | Alerts should be sent to members on login when a book they made a reservation request for has become available and been borrowed by their account. |
 ## Non-Functional Requirements
-* All Stored Information Will Be Stored Securely
-* Some Information (Such As Passwords) Is Available Only To System, Whereas Other Information (Such As User Action And Request History) Should Be Available to Some Users With Specific Levels Of Clearance
+* All Private Information Should Be Stored Securely
 * System Should Function Quickly
+* System Should Be Easy To Use
+* System Should Follow Logical Design
+* System Should Be Readable For All (Should Not Be Difficult For Colour-blind or Otherwise Differently Abled Individuals)
 * System Should Always Follow All Rules Defined For It
